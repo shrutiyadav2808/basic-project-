@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School of AI & Emerging Technology</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --royal: #1a3a8f;
+  --royal-dark: #0f2560;
+  --royal-light: #2a4fa8;
+  --gold: #f5c518;
+  --gold-light: #ffd84d;
+  --gold-pale: #fffbea;
+  --white: #ffffff;
+  --bg: #f5f7ff;
+  --card-bg: #ffffff;
+  --text: #0f1e45;
+  --muted: #4a5a8a;
+  --border: rgba(26,58,143,0.10);
+  --shadow: 0 8px 32px rgba(26,58,143,0.12);
+}
+[data-theme="dark"] {
+  --bg: #080e24;
+  --card-bg: #111a35;
+  --text: #e8eeff;
+  --muted: #8a9ac8;
+  --border: rgba(255,255,255,0.08);
+  --shadow: 0 8px 32px rgba(0,0,0,0.45);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);transition:background 0.3s,color 0.3s;overflow-x:hidden;}
+
+header{
+  position:sticky;top:0;z-index:999;
+  background:linear-gradient(90deg,#0f2560 0%,#1a3a8f 60%,#2a4fa8 100%);
+  box-shadow:0 2px 24px rgba(15,37,96,0.25);
+}
+.header-inner{
+  max-width:1280px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0.65rem 2rem;
+}
+.logo{display:flex;align-items:center;gap:0.75rem;cursor:pointer;}
+.logo-icon{
+  width:46px;height:46px;border-radius:12px;
+  background:linear-gradient(135deg,#f5c518,#ffd84d);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;box-shadow:0 4px 12px rgba(245,197,24,0.4);
+}
+.logo-text{font-family:'Playfair Display',serif;font-size:1.15rem;color:#fff;font-weight:900;line-height:1.2;}
+.logo-sub{font-size:0.6rem;color:rgba(255,255,255,0.65);letter-spacing:2px;text-transform:uppercase;display:block;}
+nav ul{display:flex;list-style:none;gap:0.2rem;}
+nav a{
+  color:rgba(255,255,255,0.85);text-decoration:none;
+  font-weight:500;font-size:0.88rem;
+  padding:0.4rem 0.85rem;border-radius:8px;
+  transition:all 0.2s;cursor:pointer;
+}
+nav a:hover,nav a.active{background:rgba(245,197,24,0.18);color:#f5c518;}
+.header-actions{display:flex;align-items:center;gap:0.7rem;}
+.dark-toggle{
+  background:rgba(255,255,255,0.12);border:none;
+  color:#fff;width:36px;height:36px;border-radius:50%;
+  font-size:1rem;cursor:pointer;transition:background 0.2s;
+  display:flex;align-items:center;justify-content:center;
+}
+.dark-toggle:hover{background:rgba(245,197,24,0.25);}
+.enroll-btn{
+  background:linear-gradient(90deg,#f5c518,#ffd84d);
+  color:#0f2560;border:none;padding:0.45rem 1.2rem;border-radius:8px;
+  font-weight:700;font-size:0.85rem;cursor:pointer;transition:all 0.2s;
+  box-shadow:0 2px 10px rgba(245,197,24,0.35);
+}
+.enroll-btn:hover{transform:scale(1.05);box-shadow:0 4px 16px rgba(245,197,24,0.5);}
+.menu-toggle{display:none;background:none;border:none;color:#fff;font-size:1.6rem;cursor:pointer;}
+
+section{display:none;min-height:80vh;}
+section.active{display:block;}
+
+.hero{
+  position:relative;overflow:hidden;min-height:94vh;
+  display:flex;align-items:center;
+  background:linear-gradient(135deg,#0f2560 0%,#1a3a8f 55%,#2a4fa8 100%);
+}
+.hero-particles{position:absolute;inset:0;pointer-events:none;}
+.particle{
+  position:absolute;border-radius:50%;
+  background:rgba(245,197,24,0.2);
+  animation:float linear infinite;
+}
+@keyframes float{0%{transform:translateY(0) rotate(0deg);opacity:0.8;}100%{transform:translateY(-800px) rotate(720deg);opacity:0;}}
+.hero-doodle-bg{position:absolute;inset:0;opacity:0.06;pointer-events:none;overflow:hidden;}
+.hero-content{
+  position:relative;z-index:2;
+  max-width:1280px;margin:0 auto;padding:4rem 2rem;
+  display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:rgba(245,197,24,0.15);
+  border:1px solid rgba(245,197,24,0.4);
+  color:#f5c518;font-size:0.8rem;font-weight:700;
+  padding:0.35rem 1rem;border-radius:100px;
+  margin-bottom:1.2rem;letter-spacing:0.5px;
+  animation:fadeInUp 0.6s ease;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4.5vw,3.5rem);
+  color:#fff;line-height:1.18;
+  animation:fadeInUp 0.7s 0.1s both;
+}
+.hero h1 span{
+  background:linear-gradient(90deg,#f5c518,#ffd84d);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-desc{
+  color:rgba(255,255,255,0.78);font-size:1.05rem;
+  line-height:1.8;margin:1.2rem 0 2rem;
+  animation:fadeInUp 0.8s 0.2s both;
+}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeInUp 0.9s 0.3s both;}
+.btn-primary{
+  background:linear-gradient(90deg,#f5c518,#ffd84d);color:#0f2560;
+  border:none;padding:0.8rem 1.8rem;border-radius:10px;
+  font-weight:700;font-size:0.95rem;cursor:pointer;
+  transition:all 0.2s;box-shadow:0 4px 20px rgba(245,197,24,0.4);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(245,197,24,0.5);}
+.btn-outline{
+  background:transparent;color:#fff;
+  border:2px solid rgba(255,255,255,0.45);
+  padding:0.78rem 1.8rem;border-radius:10px;
+  font-weight:600;font-size:0.95rem;cursor:pointer;transition:all 0.2s;
+}
+.btn-outline:hover{background:rgba(255,255,255,0.1);border-color:#fff;}
+.hero-stats{display:flex;gap:2.5rem;margin-top:2.5rem;animation:fadeInUp 1s 0.4s both;}
+.stat{color:#fff;}
+.stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:#f5c518;}
+.stat-label{font-size:0.75rem;color:rgba(255,255,255,0.65);letter-spacing:1px;text-transform:uppercase;margin-top:2px;}
+.hero-illo{position:relative;animation:fadeInRight 0.9s 0.3s both;display:flex;align-items:center;justify-content:center;}
+.hero-illo svg{width:100%;max-width:480px;filter:drop-shadow(0 20px 50px rgba(0,0,0,0.35));}
+.hero-floating-card{
+  position:absolute;bottom:-16px;left:-20px;
+  background:#fff;border-radius:14px;
+  padding:0.9rem 1.1rem;
+  box-shadow:0 8px 32px rgba(0,0,0,0.15);
+  display:flex;align-items:center;gap:0.75rem;
+  animation:pop 0.5s 1s both;
+}
+@keyframes pop{from{transform:scale(0.7);opacity:0;}to{transform:scale(1);opacity:1;}}
+.fc-dot{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#f5c518,#ffd84d);display:flex;align-items:center;justify-content:center;font-size:1.2rem;}
+.fc-label{font-size:0.72rem;color:#4a5a8a;}
+.fc-val{font-size:0.92rem;font-weight:700;color:#0f1e45;}
+
+.welcome-popup{
+  position:fixed;bottom:2rem;right:2rem;z-index:9999;
+  background:linear-gradient(135deg,#0f2560,#1a3a8f);
+  color:#fff;padding:1.2rem 1.8rem 1.2rem 1.4rem;border-radius:16px;
+  box-shadow:0 8px 32px rgba(15,37,96,0.4);
+  font-weight:600;max-width:300px;display:none;
+  animation:slideUp 0.4s ease;
+  border-left:4px solid #f5c518;
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.popup-close{
+  position:absolute;top:8px;right:10px;
+  background:none;border:none;color:rgba(255,255,255,0.6);
+  cursor:pointer;font-size:1.1rem;
+}
+
+#about{padding:5rem 0;background:var(--bg);}
+.section-header{text-align:center;margin-bottom:3rem;}
+.section-tag{
+  display:inline-block;
+  background:linear-gradient(90deg,#eff3ff,#fefbea);
+  color:#1a3a8f;font-size:0.78rem;font-weight:700;
+  padding:0.3rem 1rem;border-radius:100px;
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:0.8rem;
+  border:1px solid rgba(26,58,143,0.15);
+}
+[data-theme="dark"] .section-tag{background:rgba(26,58,143,0.25);color:#a0b4f0;border-color:rgba(160,180,240,0.2);}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,3.5vw,2.7rem);
+  color:var(--text);line-height:1.22;
+}
+.section-title span{color:#1a3a8f;}
+[data-theme="dark"] .section-title span{color:#7a9ff0;}
+.section-sub{color:var(--muted);margin-top:0.8rem;font-size:0.98rem;max-width:560px;margin-left:auto;margin-right:auto;line-height:1.7;}
+.about-grid{
+  max-width:1280px;margin:0 auto;padding:0 2rem;
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;
+}
+.about-illo-wrap{position:relative;display:flex;justify-content:center;}
+.about-illo-wrap svg{width:100%;max-width:440px;}
+.about-ribbon{
+  position:absolute;top:16px;left:0;
+  background:linear-gradient(90deg,#f5c518,#ffd84d);
+  color:#0f2560;font-weight:800;font-size:0.85rem;
+  padding:0.45rem 1.2rem;border-radius:0 100px 100px 0;
+  box-shadow:0 4px 16px rgba(245,197,24,0.4);
+}
+.about-text .section-tag{margin:0 0 0.8rem;}
+.about-text h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.5rem,3vw,2.2rem);
+  color:var(--text);line-height:1.28;margin-bottom:1.2rem;
+}
+.about-text p{color:var(--muted);line-height:1.85;margin-bottom:1rem;font-size:0.97rem;}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem;}
+.af-item{
+  display:flex;align-items:flex-start;gap:0.7rem;
+  background:var(--card-bg);border-radius:12px;
+  padding:0.9rem;border:1px solid var(--border);transition:box-shadow 0.2s;
+}
+.af-item:hover{box-shadow:var(--shadow);}
+.af-icon{
+  width:36px;height:36px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;
+}
+.af-icon.royal{background:#eff3ff;}
+.af-icon.gold{background:#fefbea;}
+.af-icon.sky{background:#eff8ff;}
+.af-icon.mint{background:#f0fdf4;}
+.af-title{font-size:0.85rem;font-weight:600;color:var(--text);}
+.af-sub{font-size:0.73rem;color:var(--muted);}
+
+#courses{padding:5rem 0;background:var(--white);}
+[data-theme="dark"] #courses{background:#0b1228;}
+.courses-inner{max-width:1280px;margin:0 auto;padding:0 2rem;}
+.course-tabs{display:flex;gap:0.6rem;flex-wrap:wrap;justify-content:center;margin-bottom:2.5rem;}
+.tab-btn{
+  padding:0.5rem 1.3rem;border-radius:100px;border:2px solid var(--border);
+  background:var(--card-bg);color:var(--muted);font-size:0.83rem;font-weight:600;
+  cursor:pointer;transition:all 0.22s;
+}
+.tab-btn.active,.tab-btn:hover{
+  background:linear-gradient(90deg,#1a3a8f,#2a4fa8);
+  color:#fff;border-color:transparent;
+  box-shadow:0 4px 16px rgba(26,58,143,0.22);
+}
+.courses-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.5rem;margin-top:1rem;}
+.course-card{
+  background:var(--card-bg);border-radius:20px;overflow:hidden;
+  border:1px solid var(--border);transition:all 0.3s;
+  display:none;
+}
+.course-card.visible{display:block;}
+.course-card:hover{transform:translateY(-8px);box-shadow:0 20px 48px rgba(26,58,143,0.13);}
+.course-illo{height:170px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.course-illo svg{width:100%;height:100%;}
+.course-body{padding:1.4rem;}
+.course-chip{
+  display:inline-block;font-size:0.7rem;font-weight:700;
+  padding:0.22rem 0.75rem;border-radius:100px;
+  margin-bottom:0.75rem;letter-spacing:0.5px;text-transform:uppercase;
+}
+.chip-royal{background:#eff3ff;color:#1a3a8f;}
+.chip-gold{background:#fefbea;color:#8a6200;}
+.chip-sky{background:#eff8ff;color:#0369a1;}
+.chip-teal{background:#f0fdfa;color:#0d9488;}
+.chip-green{background:#f0fdf4;color:#166534;}
+.chip-purple{background:#f5f3ff;color:#5b21b6;}
+.chip-coral{background:#fff1f2;color:#9f1239;}
+.chip-amber{background:#fffbeb;color:#92400e;}
+.chip-pink{background:#fdf2f8;color:#9d174d;}
+.chip-indigo{background:#eef2ff;color:#3730a3;}
+.chip-lime{background:#f7fee7;color:#3f6212;}
+.chip-cyan{background:#ecfeff;color:#0e7490;}
+[data-theme="dark"] .chip-royal{background:rgba(26,58,143,0.25);color:#a0b4f0;}
+[data-theme="dark"] .chip-gold{background:rgba(245,197,24,0.15);color:#f5c518;}
+[data-theme="dark"] .chip-sky{background:rgba(3,105,161,0.2);color:#7dd3fc;}
+[data-theme="dark"] .chip-teal{background:rgba(13,148,136,0.2);color:#5eead4;}
+[data-theme="dark"] .chip-green{background:rgba(22,101,52,0.2);color:#86efac;}
+[data-theme="dark"] .chip-purple{background:rgba(91,33,182,0.2);color:#c4b5fd;}
+[data-theme="dark"] .chip-coral{background:rgba(159,18,57,0.2);color:#fda4af;}
+[data-theme="dark"] .chip-amber{background:rgba(146,64,14,0.2);color:#fcd34d;}
+[data-theme="dark"] .chip-pink{background:rgba(157,23,77,0.2);color:#f9a8d4;}
+[data-theme="dark"] .chip-indigo{background:rgba(55,48,163,0.2);color:#a5b4fc;}
+[data-theme="dark"] .chip-lime{background:rgba(63,98,18,0.2);color:#bef264;}
+[data-theme="dark"] .chip-cyan{background:rgba(14,116,144,0.2);color:#67e8f9;}
+.course-card h3{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--text);margin-bottom:0.5rem;}
+.course-card p{color:var(--muted);font-size:0.87rem;line-height:1.7;}
+.course-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);
+}
+.cf-meta{font-size:0.76rem;color:var(--muted);}
+.cf-meta span{font-weight:600;color:var(--text);}
+.course-arrow{
+  width:32px;height:32px;border-radius:50%;
+  background:linear-gradient(135deg,#1a3a8f,#2a4fa8);
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:1rem;cursor:pointer;transition:all 0.2s;border:none;
+}
+.course-arrow:hover{transform:scale(1.15);background:linear-gradient(135deg,#f5c518,#ffd84d);color:#0f2560;}
+
+#gallery{padding:5rem 0;background:var(--bg);}
+.gallery-inner{max-width:1280px;margin:0 auto;padding:0 2rem;}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-auto-rows:220px;
+  gap:1rem;margin-top:1.5rem;
+}
+.gallery-item{border-radius:16px;overflow:hidden;position:relative;cursor:pointer;background:var(--card-bg);border:1px solid var(--border);}
+.gallery-item:nth-child(1){grid-column:span 2;grid-row:span 2;}
+.gallery-item:nth-child(4){grid-column:span 2;}
+.gallery-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.45s ease;}
+.gallery-item:hover img{transform:scale(1.07);}
+.gallery-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(15,37,96,0.82) 0%,rgba(15,37,96,0.2) 50%,transparent 100%);
+  opacity:0;transition:opacity 0.35s;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:1.2rem;
+}
+.gallery-item:hover .gallery-overlay{opacity:1;}
+.gallery-label{color:#fff;font-weight:700;font-size:0.95rem;margin-bottom:0.25rem;}
+.gallery-sub{color:rgba(255,255,255,0.75);font-size:0.78rem;}
+.gallery-badge{
+  position:absolute;top:12px;left:12px;
+  background:rgba(245,197,24,0.92);color:#0f2560;
+  font-size:0.7rem;font-weight:800;padding:0.2rem 0.65rem;
+  border-radius:100px;letter-spacing:0.5px;
+  opacity:0;transition:opacity 0.35s;
+}
+.gallery-item:hover .gallery-badge{opacity:1;}
+
+#testimonials{padding:5rem 0;background:var(--white);}
+[data-theme="dark"] #testimonials{background:#0b1228;}
+.testi-inner{max-width:1280px;margin:0 auto;padding:0 2rem;}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.5rem;margin-top:1rem;}
+.testi-card{
+  background:var(--bg);border-radius:20px;
+  padding:1.8rem;border:1px solid var(--border);transition:box-shadow 0.2s;
+  position:relative;overflow:hidden;
+}
+.testi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#1a3a8f,#f5c518);}
+.testi-card:hover{box-shadow:var(--shadow);}
+.stars{color:#f5c518;font-size:1rem;margin-bottom:1rem;letter-spacing:2px;}
+.testi-text{color:var(--text);font-size:0.94rem;line-height:1.8;font-style:italic;margin-bottom:1.4rem;}
+.testi-author{display:flex;align-items:center;gap:0.8rem;}
+.author-avatar{width:44px;height:44px;border-radius:50%;overflow:hidden;border:2px solid #f5c518;}
+.author-avatar svg{width:100%;height:100%;}
+.author-name{font-weight:700;font-size:0.9rem;color:var(--text);}
+.author-role{font-size:0.76rem;color:var(--muted);}
+
+#contact{padding:5rem 0;background:var(--bg);}
+.contact-wrapper{
+  max-width:1100px;margin:0 auto;padding:0 2rem;
+  display:grid;grid-template-columns:1fr 1.3fr;gap:3rem;align-items:start;
+}
+.contact-info h2{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,2rem);color:var(--text);margin-bottom:1rem;}
+.contact-info p{color:var(--muted);line-height:1.8;margin-bottom:2rem;font-size:0.96rem;}
+.ci-item{
+  display:flex;align-items:center;gap:1rem;
+  padding:1rem;background:var(--card-bg);
+  border-radius:14px;border:1px solid var(--border);margin-bottom:0.9rem;
+  transition:box-shadow 0.2s;
+}
+.ci-item:hover{box-shadow:var(--shadow);}
+.ci-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.ci-icon.royal{background:linear-gradient(135deg,#eff3ff,#dce7ff);}
+.ci-icon.gold{background:linear-gradient(135deg,#fefbea,#fef3c7);}
+.ci-label{font-size:0.73rem;color:var(--muted);font-weight:500;}
+.ci-val{font-size:0.88rem;font-weight:600;color:var(--text);}
+.contact-form{
+  background:var(--card-bg);border-radius:24px;
+  padding:2.5rem;border:1px solid var(--border);
+  box-shadow:var(--shadow);
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.fg{margin-bottom:1.2rem;}
+.fg label{display:block;font-size:0.8rem;font-weight:600;color:var(--text);margin-bottom:0.4rem;letter-spacing:0.3px;}
+.fg input,.fg textarea,.fg select{
+  width:100%;padding:0.72rem 1rem;
+  border:1.5px solid var(--border);border-radius:10px;
+  font-family:'DM Sans',sans-serif;font-size:0.9rem;
+  background:var(--bg);color:var(--text);
+  transition:border-color 0.2s,box-shadow 0.2s;outline:none;
+}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:#1a3a8f;box-shadow:0 0 0 3px rgba(26,58,143,0.1);}
+.fg textarea{resize:vertical;min-height:115px;}
+.fg .err{color:#e53e3e;font-size:0.76rem;margin-top:0.3rem;display:none;}
+.fg .err.show{display:block;}
+.input-error{border-color:#e53e3e!important;}
+.submit-btn{
+  width:100%;padding:0.9rem;border:none;border-radius:12px;
+  background:linear-gradient(90deg,#1a3a8f,#2a4fa8);
+  color:#fff;font-family:'DM Sans',sans-serif;
+  font-size:1rem;font-weight:700;cursor:pointer;
+  transition:all 0.2s;letter-spacing:0.5px;
+  box-shadow:0 4px 20px rgba(26,58,143,0.25);
+}
+.submit-btn:hover{background:linear-gradient(90deg,#f5c518,#ffd84d);color:#0f2560;box-shadow:0 8px 28px rgba(245,197,24,0.4);}
+.submit-btn:active{transform:scale(0.98);}
+
+.cta-banner{
+  background:linear-gradient(135deg,#0f2560 0%,#1a3a8f 60%,#2a4fa8 100%);
+  padding:4rem 2rem;text-align:center;position:relative;overflow:hidden;
+}
+.cta-banner h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3.5vw,2.5rem);color:#fff;margin-bottom:1rem;position:relative;}
+.cta-banner p{color:rgba(255,255,255,0.78);font-size:1rem;margin-bottom:2rem;position:relative;max-width:560px;margin-left:auto;margin-right:auto;}
+.cta-banner .btn-primary{position:relative;font-size:1rem;padding:0.9rem 2.2rem;}
+
+footer{background:linear-gradient(135deg,#080e24 0%,#0f2560 100%);color:#fff;padding:3rem 2rem 1.5rem;}
+.footer-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;}
+.footer-brand p{color:#8a9ac8;font-size:0.87rem;line-height:1.75;margin:0.8rem 0 1.2rem;}
+.footer-socials{display:flex;gap:0.6rem;}
+.fs-btn{
+  width:36px;height:36px;border-radius:50%;
+  border:1px solid rgba(255,255,255,0.1);
+  background:rgba(255,255,255,0.05);color:#8a9ac8;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.9rem;cursor:pointer;transition:all 0.2s;text-decoration:none;
+}
+.fs-btn:hover{background:rgba(245,197,24,0.2);color:#f5c518;border-color:rgba(245,197,24,0.3);}
+.footer-col h4{font-size:0.82rem;font-weight:700;color:#f5c518;letter-spacing:1px;margin-bottom:1rem;text-transform:uppercase;}
+.footer-col ul{list-style:none;}
+.footer-col li{margin-bottom:0.55rem;}
+.footer-col a{color:#8a9ac8;font-size:0.86rem;text-decoration:none;cursor:pointer;transition:color 0.2s;}
+.footer-col a:hover{color:#f5c518;}
+.footer-bottom{
+  max-width:1280px;margin:2rem auto 0;
+  padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.06);
+  display:flex;justify-content:space-between;align-items:center;
+  color:#4a5a8a;font-size:0.8rem;flex-wrap:wrap;gap:0.5rem;
+}
+
+@keyframes fadeInUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeInRight{from{opacity:0;transform:translateX(32px);}to{opacity:1;transform:translateX(0);}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.6s,transform 0.6s;}
+.reveal.visible{opacity:1;transform:none;}
+
+@media(max-width:1024px){
+  .hero-content{grid-template-columns:1fr;}
+  .hero-illo{display:none;}
+  .about-grid{grid-template-columns:1fr;gap:2.5rem;}
+  .footer-inner{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  nav{display:none;position:absolute;top:64px;left:0;right:0;background:#0f2560;padding:1rem;flex-direction:column;}
+  nav.open{display:flex;}
+  nav ul{flex-direction:column;gap:0;}
+  nav a{display:block;padding:0.8rem 1rem;border-radius:8px;}
+  .menu-toggle{display:block;}
+  .enroll-btn{display:none;}
+  .contact-wrapper{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:180px;}
+  .gallery-item:nth-child(1),.gallery-item:nth-child(4){grid-column:span 1;grid-row:span 1;}
+  .footer-inner{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+  .about-features{grid-template-columns:1fr;}
+}
+@media(max-width:480px){
+  .hero h1{font-size:1.75rem;}
+  .hero-stats{gap:1.2rem;}
+  .gallery-grid{grid-template-columns:1fr;}
+  .gallery-item:nth-child(1){grid-row:span 1;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo" onclick="showSection('home')">
+      <div class="logo-icon">🤖</div>
+      <div>
+        <div class="logo-text">School of AI &amp; Emerging Technology</div>
+        <span class="logo-sub">Shaping Future Innovators</span>
+      </div>
+    </div>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    <nav id="nav-menu">
+      <ul>
+        <li><a onclick="showSection('home')" class="active" data-sec="home">Home</a></li>
+        <li><a onclick="showSection('about')" data-sec="about">About</a></li>
+        <li><a onclick="showSection('courses')" data-sec="courses">Courses</a></li>
+        <li><a onclick="showSection('gallery')" data-sec="gallery">Gallery</a></li>
+        <li><a onclick="showSection('testimonials')" data-sec="testimonials">Reviews</a></li>
+        <li><a onclick="showSection('contact')" data-sec="contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="dark-toggle" id="darkBtn" onclick="toggleDark()">🌙</button>
+      <button class="enroll-btn" onclick="showSection('contact')">Enroll Now →</button>
+    </div>
+  </div>
+</header>
+
+<div class="welcome-popup" id="welcomePopup">
+  <button class="popup-close" onclick="closePopup()">✕</button>
+  🤖 Welcome to SAET!<br>
+  <span style="font-weight:400;font-size:0.86rem;opacity:0.88;margin-top:0.3rem;display:block;">Where AI meets Academic Excellence.</span>
+</div>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <div class="hero">
+    <div class="hero-particles" id="particles"></div>
+    <div class="hero-doodle-bg">
+      <svg width="100%" height="100%" viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <circle cx="100" cy="100" r="60" fill="none" stroke="#f5c518" stroke-width="3"/>
+        <circle cx="100" cy="100" r="40" fill="none" stroke="#f5c518" stroke-width="2"/>
+        <circle cx="1100" cy="600" r="80" fill="none" stroke="#ffffff" stroke-width="3"/>
+        <rect x="950" y="80" width="60" height="60" rx="12" fill="none" stroke="#f5c518" stroke-width="2.5" transform="rotate(20,980,110)"/>
+        <rect x="200" y="550" width="50" height="50" rx="8" fill="none" stroke="#ffffff" stroke-width="2" transform="rotate(-15,225,575)"/>
+        <line x1="0" y1="350" x2="1200" y2="350" stroke="#ffffff" stroke-width="1" stroke-dasharray="8,16"/>
+        <polygon points="600,50 620,90 580,90" fill="none" stroke="#f5c518" stroke-width="2.5"/>
+        <polygon points="300,600 325,645 275,645" fill="none" stroke="#ffffff" stroke-width="2"/>
+        <circle cx="750" cy="180" r="8" fill="#f5c518"/>
+        <circle cx="400" cy="120" r="6" fill="#ffffff"/>
+        <circle cx="850" cy="500" r="10" fill="#f5c518"/>
+        <path d="M50,400 Q150,300 250,400 Q350,500 450,400" fill="none" stroke="#f5c518" stroke-width="2" stroke-dasharray="6,10"/>
+        <path d="M800,600 Q900,520 1000,600" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="6,10"/>
+      </svg>
+    </div>
+    <div class="hero-content">
+      <div>
+        <div class="hero-badge">🏆 Leading AI Education Institute</div>
+        <h1>Empowering the <span>AI-Driven</span> Innovators of Tomorrow</h1>
+        <p class="hero-desc">At the School of AI &amp; Emerging Technology, we fuse cutting-edge artificial intelligence education with strong academic foundations — preparing students to lead the digital revolution.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showSection('courses')">Explore Courses</button>
+          <button class="btn-outline" onclick="showWelcome()">Get Welcome Message 🎉</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><div class="stat-num" id="cnt1">0</div><div class="stat-label">Students</div></div>
+          <div class="stat"><div class="stat-num" id="cnt2">0</div><div class="stat-label">Faculty</div></div>
+          <div class="stat"><div class="stat-num" id="cnt3">0</div><div class="stat-label">% Pass Rate</div></div>
+        </div>
+      </div>
+      <div class="hero-illo">
+        <svg viewBox="0 0 480 400" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="20" width="440" height="360" rx="28" fill="rgba(255,255,255,0.08)" stroke="rgba(245,197,24,0.3)" stroke-width="1.5"/>
+          <rect x="160" y="50" width="160" height="130" rx="20" fill="#f5c518"/>
+          <rect x="180" y="70" width="120" height="90" rx="14" fill="#0f2560"/>
+          <circle cx="215" cy="105" r="18" fill="#fff"/><circle cx="265" cy="105" r="18" fill="#fff"/>
+          <circle cx="218" cy="108" r="10" fill="#f5c518"/><circle cx="268" cy="108" r="10" fill="#f5c518"/>
+          <circle cx="222" cy="112" r="4" fill="#0f2560"/><circle cx="272" cy="112" r="4" fill="#0f2560"/>
+          <line x1="240" y1="50" x2="240" y2="25" stroke="#f5c518" stroke-width="3"/>
+          <circle cx="240" cy="20" r="7" fill="#ffd84d"/>
+          <rect x="200" y="138" width="80" height="10" rx="5" fill="#f5c518"/>
+          <rect x="208" y="138" width="14" height="10" rx="3" fill="#0f2560"/>
+          <rect x="228" y="138" width="14" height="10" rx="3" fill="#0f2560"/>
+          <rect x="248" y="138" width="14" height="10" rx="3" fill="#0f2560"/>
+          <rect x="140" y="80" width="22" height="40" rx="8" fill="#e8a800"/>
+          <rect x="318" y="80" width="22" height="40" rx="8" fill="#e8a800"/>
+          <rect x="150" y="190" width="180" height="110" rx="18" fill="#1a3a8f"/>
+          <rect x="170" y="208" width="60" height="40" rx="8" fill="#0f2560"/>
+          <circle cx="185" cy="224" r="7" fill="#f5c518"/><circle cx="215" cy="224" r="7" fill="#ffd84d"/>
+          <rect x="245" y="208" width="70" height="18" rx="6" fill="#f5c518"/>
+          <rect x="245" y="233" width="70" height="8" rx="4" fill="rgba(255,255,255,0.2)"/>
+          <rect x="100" y="195" width="50" height="90" rx="14" fill="#1a3a8f"/>
+          <rect x="330" y="195" width="50" height="90" rx="14" fill="#1a3a8f"/>
+          <circle cx="125" cy="295" r="16" fill="#f5c518"/><circle cx="355" cy="295" r="16" fill="#f5c518"/>
+          <rect x="172" y="298" width="52" height="60" rx="12" fill="#0f2560"/>
+          <rect x="256" y="298" width="52" height="60" rx="12" fill="#0f2560"/>
+          <rect x="162" y="348" width="72" height="22" rx="10" fill="#f5c518"/>
+          <rect x="246" y="348" width="72" height="22" rx="10" fill="#f5c518"/>
+          <circle cx="80" cy="120" r="14" fill="rgba(245,197,24,0.3)" stroke="#f5c518" stroke-width="1.5"/>
+          <text x="75" y="125" font-size="12" fill="#f5c518">AI</text>
+          <circle cx="400" cy="160" r="14" fill="rgba(245,197,24,0.3)" stroke="#f5c518" stroke-width="1.5"/>
+          <text x="393" y="165" font-size="11" fill="#f5c518">ML</text>
+          <rect x="55" y="230" width="50" height="28" rx="8" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+          <text x="66" y="249" font-size="10" fill="#fff">Code</text>
+          <rect x="375" y="250" width="56" height="28" rx="8" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+          <text x="383" y="269" font-size="10" fill="#fff">Cloud</text>
+        </svg>
+        <div class="hero-floating-card">
+          <div class="fc-dot">🏅</div>
+          <div><div class="fc-label">Award Winning</div><div class="fc-val">Best Tech School 2025</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div style="max-width:1280px;margin:0 auto;padding:0 2rem;" class="section-header reveal">
+    <div class="section-tag">About Us</div>
+    <h2 class="section-title">A New Era of <span>Technology Education</span></h2>
+    <p class="section-sub">We don't just teach technology — we inspire students to build the future with it.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-illo-wrap reveal">
+      <svg viewBox="0 0 420 380" xmlns="http://www.w3.org/2000/svg">
+        <rect width="420" height="380" rx="24" fill="#eff3ff"/>
+        <rect x="30" y="30" width="360" height="160" rx="12" fill="#1a3a8f"/>
+        <rect x="45" y="45" width="330" height="130" rx="8" fill="#0f2560"/>
+        <circle cx="100" cy="95" r="12" fill="none" stroke="#f5c518" stroke-width="2"/>
+        <circle cx="100" cy="135" r="12" fill="none" stroke="#f5c518" stroke-width="2"/>
+        <circle cx="165" cy="75" r="12" fill="none" stroke="#ffd84d" stroke-width="2"/>
+        <circle cx="165" cy="110" r="12" fill="none" stroke="#ffd84d" stroke-width="2"/>
+        <circle cx="165" cy="145" r="12" fill="none" stroke="#ffd84d" stroke-width="2"/>
+        <circle cx="235" cy="90" r="12" fill="none" stroke="#a0c4ff" stroke-width="2"/>
+        <circle cx="235" cy="130" r="12" fill="none" stroke="#a0c4ff" stroke-width="2"/>
+        <circle cx="305" cy="110" r="14" fill="#f5c518" opacity="0.9"/>
+        <text x="299" y="115" font-size="10" fill="#0f2560" font-weight="bold">OUT</text>
+        <line x1="112" y1="95" x2="153" y2="83" stroke="rgba(245,197,24,0.5)" stroke-width="1.2"/>
+        <line x1="112" y1="95" x2="153" y2="110" stroke="rgba(245,197,24,0.5)" stroke-width="1.2"/>
+        <line x1="112" y1="95" x2="153" y2="140" stroke="rgba(245,197,24,0.5)" stroke-width="1.2"/>
+        <line x1="112" y1="135" x2="153" y2="83" stroke="rgba(245,197,24,0.5)" stroke-width="1.2"/>
+        <line x1="112" y1="135" x2="153" y2="110" stroke="rgba(245,197,24,0.5)" stroke-width="1.2"/>
+        <line x1="112" y1="135" x2="153" y2="140" stroke="rgba(245,197,24,0.5)" stroke-width="1.2"/>
+        <line x1="177" y1="75" x2="223" y2="90" stroke="rgba(160,196,255,0.5)" stroke-width="1.2"/>
+        <line x1="177" y1="110" x2="223" y2="90" stroke="rgba(160,196,255,0.5)" stroke-width="1.2"/>
+        <line x1="177" y1="110" x2="223" y2="130" stroke="rgba(160,196,255,0.5)" stroke-width="1.2"/>
+        <line x1="177" y1="145" x2="223" y2="130" stroke="rgba(160,196,255,0.5)" stroke-width="1.2"/>
+        <line x1="247" y1="90" x2="291" y2="107" stroke="rgba(245,197,24,0.6)" stroke-width="1.5"/>
+        <line x1="247" y1="130" x2="291" y2="113" stroke="rgba(245,197,24,0.6)" stroke-width="1.5"/>
+        <text x="340" y="60" font-size="9" fill="#8a9ac8">Neural Net</text>
+        <rect x="60" y="160" width="120" height="6" rx="3" fill="rgba(255,255,255,0.15)"/>
+        <rect x="200" y="160" width="80" height="6" rx="3" fill="rgba(255,255,255,0.1)"/>
+        <rect x="40" y="215" width="80" height="50" rx="8" fill="#dce7ff"/>
+        <rect x="140" y="215" width="80" height="50" rx="8" fill="#dce7ff"/>
+        <rect x="240" y="215" width="80" height="50" rx="8" fill="#dce7ff"/>
+        <rect x="340" y="215" width="50" height="50" rx="8" fill="#dce7ff"/>
+        <circle cx="80" cy="205" r="16" fill="#f5c518"/>
+        <rect x="64" y="220" width="32" height="24" rx="8" fill="#1a3a8f"/>
+        <circle cx="180" cy="205" r="16" fill="#ffd084"/>
+        <rect x="164" y="220" width="32" height="24" rx="8" fill="#f43f5e"/>
+        <circle cx="280" cy="205" r="16" fill="#a0c4ff"/>
+        <rect x="264" y="220" width="32" height="24" rx="8" fill="#0d9488"/>
+        <circle cx="365" cy="205" r="16" fill="#c4b5fd"/>
+        <rect x="349" y="220" width="32" height="24" rx="8" fill="#7c3aed"/>
+        <rect x="55" y="225" width="50" height="32" rx="5" fill="#1a3a8f"/>
+        <rect x="58" y="228" width="44" height="24" rx="3" fill="#0f2560"/>
+        <rect x="50" y="257" width="60" height="5" rx="2" fill="#1a3a8f"/>
+        <rect x="155" y="225" width="50" height="32" rx="5" fill="#1a3a8f"/>
+        <rect x="158" y="228" width="44" height="24" rx="3" fill="#0f2560"/>
+        <rect x="150" y="257" width="60" height="5" rx="2" fill="#1a3a8f"/>
+        <rect x="0" y="295" width="420" height="85" fill="#dce7ff"/>
+        <rect x="0" y="295" width="420" height="4" fill="#b8ceff"/>
+        <text x="370" y="200" font-size="18" fill="#f5c518">✦</text>
+        <text x="30" y="310" font-size="14" fill="#f5c518" opacity="0.5">✦</text>
+        <text x="140" y="340" font-size="13" fill="#1a3a8f" font-weight="bold" font-family="serif">AI Classroom · SAET</text>
+      </svg>
+      <div class="about-ribbon">Est. 2015</div>
+    </div>
+    <div class="about-text reveal">
+      <div class="section-tag">Who We Are</div>
+      <h2>More Than a School —<br>A <span style="color:#1a3a8f;">Tech Community</span></h2>
+      <p>The School of AI &amp; Emerging Technology is a premier institution dedicated to AI-first education, blending deep technical training with strong critical thinking, mathematics, and communication skills.</p>
+      <p>Our expert faculty, modern labs, and industry partnerships ensure students are not just career-ready, but future-ready.</p>
+      <div class="about-features">
+        <div class="af-item"><div class="af-icon royal">🤖</div><div><div class="af-title">AI-First Curriculum</div><div class="af-sub">Built around real-world AI</div></div></div>
+        <div class="af-item"><div class="af-icon gold">🔬</div><div><div class="af-title">Research Labs</div><div class="af-sub">Hands-on tech projects</div></div></div>
+        <div class="af-item"><div class="af-icon sky">🌐</div><div><div class="af-title">Global Network</div><div class="af-sub">Partners across 12 countries</div></div></div>
+        <div class="af-item"><div class="af-icon mint">🏆</div><div><div class="af-title">Award Winning</div><div class="af-sub">Top ranked 5 years running</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="courses-inner">
+    <div class="section-header reveal">
+      <div class="section-tag">What We Teach</div>
+      <h2 class="section-title">Our <span>Courses</span></h2>
+      <p class="section-sub">From cutting-edge AI to arts, sports, and personality — a truly holistic education for every student.</p>
+    </div>
+    <div class="course-tabs reveal">
+      <button class="tab-btn active" onclick="filterCourses('all',this)">All Courses</button>
+      <button class="tab-btn" onclick="filterCourses('advanced',this)">Advanced Tech</button>
+      <button class="tab-btn" onclick="filterCourses('core',this)">Core Subjects</button>
+      <button class="tab-btn" onclick="filterCourses('life',this)">Life Skills</button>
+    </div>
+    <div class="courses-grid" id="coursesGrid">
+
+      <!-- AI & ML -->
+      <div class="course-card visible" data-cat="advanced">
+        <div class="course-illo" style="background:linear-gradient(135deg,#eff3ff,#dce7ff);">
+          <svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="80" cy="85" r="20" fill="none" stroke="#1a3a8f" stroke-width="2.5"/>
+            <circle cx="150" cy="50" r="20" fill="none" stroke="#1a3a8f" stroke-width="2.5"/>
+            <circle cx="150" cy="120" r="20" fill="none" stroke="#1a3a8f" stroke-width="2.5"/>
+            <circle cx="220" cy="85" r="22" fill="#f5c518"/>
+            <text x="207" y="92" font-size="11" fill="#0f2560" font-weight="bold">AI</text>
+            <line x1="100" y1="85" x2="130" y2="55" stroke="#1a3a8f" stroke-width="2"/>
+            <line x1="100" y1="85" x2="130" y2="115" stroke="#1a3a8f" stroke-width="2"/>
+            <line x1="170" y1="50" x2="198" y2="75" stroke="#f5c518" stroke-width="2"/>
+            <line x1="170" y1="120" x2="198" y2="95" stroke="#f5c518" stroke-width="2"/>
+            <circle cx="80" cy="85" r="8" fill="#1a3a8f"/>
+            <circle cx="150" cy="50" r="8" fill="#1a3a8f"/>
+            <circle cx="150" cy="120" r="8" fill="#1a3a8f"/>
+            <circle cx="40" cy="60" r="6" fill="#ffd84d" opacity="0.7"/>
+            <circle cx="40" cy="110" r="6" fill="#ffd84d" opacity="0.7"/>
+            <line x1="46" y1="60" x2="60" y2="75" stroke="#ffd84d" stroke-width="1.5" opacity="0.7"/>
+            <line x1="46" y1="110" x2="60" y2="95" stroke="#ffd84d" stroke-width="1.5" opacity="0.7"/>
+            <text x="18" y="155" font-size="9" fill="#1a3a8f" opacity="0.6">Neural Network Model</text>
+          </svg>
+        </div>
+        <div class="course-body">
+          <span class="course-chip chip-royal">AI / ML</span>
+          <h3>Artificial Intelligence &amp; Machine Learning</h3>
+          <p>Master neural networks, deep learning, and real-world AI deployment. Build models that solve actual industry problems.</p>
+          <div class="course-footer">
+            <div class="cf-meta">Duration: <span>2 Years</span></div>
+            <div class="cf-meta">Grade: <span>11–12</span></div>
+            <button class="course-arrow" onclick="showSection('contact')">→</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- IT -->
+      <div class="course-card visible" data-cat="advanced">
+        <div class="course-illo" style="background:linear-gradient(135deg,#fefbea,#fef3c7);">
+          <svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg">
+            <rect x="30" y="30" width="80" height="110" rx="8" fill="#1a3a8f"/>
+            <rect x="38" y="42" width="64" height="12" rx="3" fill="#f5c518"/>
+            <rect x="38" y="60" width="64" height="12" rx="3" fill="#ffd84d"/>
+            <rect x="38" y="78" width="64" height="12" rx="3" fill="#f5c518"/>
+            <rect x="38" y="96" width="64" height="12" rx="3" fill="#ffd84d"/>
+            <circle cx="92" cy="48" r="3" fill="#0f2560"/>
+            <circle cx="92" cy="66" r="3" fill="#0f2560"/>
+            <line x1="110" y1="75" x2="160" y2="55" stroke="#1a3a8f" stroke-width="2" stroke-dasharray="4,4"/>
+            <line x1="110" y1="85" x2="160" y2="85" stroke="#1a3a8f" stroke-width="2" stroke-dasharray="4,4"/>
+            <line x1="110" y1="95" x2="160" y2="115" stroke="#1a3a8f" stroke-width="2" stroke-dasharray="4,4"/>
+            <ellipse cx="200" cy="55" rx="42" ry="28" fill="#e8f0fe"/>
+            <ellipse cx="182" cy="62" rx="28" ry="22" fill="#e8f0fe"/>
+            <ellipse cx="218" cy="62" rx="28" ry="22" fill="#e8f0fe"/>
+            <ellipse cx="200" cy="68" rx="44" ry="18" fill="#dce7ff"/>
+            <text x="184" y="65" font-size="11" fill="#1a3a8f" font-weight="bold">Cloud</text>
+            <rect x="165" y="100" width="110" height="60" rx="8" fill="#1a3a8f"/>
+            <rect x="172" y="107" width="96" height="44" rx="4" fill="#0f2560"/>
+            <text x="183" y="130" font-size="9" fill="#f5c518">&gt; network.connect()</text>
+            <text x="183" y="143" font-size="9" fill="#ffd84d">✓ Online</text>
+            <rect x="210" y="160" width="30" height="6" rx="3" fill="#1a3a8f"/>
+          </svg>
+        </div>
+        <div class="course-body">
+          <span class="course-chip chip-gold">IT</span>
+          <h3>Information Technology</h3>
+          <p>Networking, cloud computing, cybersecurity, and IT infrastructure. The backbone of every modern digital enterprise.</p>
+          <div class="course-footer">
+            <div class="cf-meta">Duration: <span>1 Year</span></div>
+            <div class="cf-meta">Grade: <span>10–12</span></div>
+            <button class="course-arrow" onclick="showSection('contact')">→</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Computer Science -->
+      <div class="course-card visible" data-cat="advanced">
+        <div class="course-illo" style="background:linear-gradient(135deg,#f5f3ff,#ede9fe);">
+          <svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg">
+            <rect x="30" y="20" width="240" height="130" rx="12" fill="#0f2560"/>
+            <rect x="40" y="30" width="220" height="110" rx="8" fill="#080e24"/>
+            <rect x="52" y="45" width="40" height="7" rx="3" fill="#f5c518"/>
+            <rect x="98" y="45" width="60" height="7" rx="3" fill="#7c3aed" opacity="0.8"/>
+            <rect x="52" y="60" width="20" height="7" rx="3" fill="#a0c4ff"/>
+            <rect x="78" y="60" width="80" height="7" rx="3" fill="#f5c518"/>
+            <rect x="164" y="60" width="40" height="7" rx="3" fill="#10b981"/>
+            <rect x="64" y="75" width="100" height="7" rx="3" fill="#ffd84d"/>
+            <rect x="52" y="90" width="30" height="7" rx="3" fill="#a0c4ff"/>
+            <rect x="88" y="90" width="70" height="7" rx="3" fill="#f43f5e" opacity="0.8"/>
+            <rect x="52" y="105" width="50" height="7" rx="3" fill="#f5c518"/>
+            <rect x="108" y="105" width="40" height="7" rx="3" fill="#a0c4ff"/>
+            <rect x="64" y="120" width="90" height="7" rx="3" fill="#10b981"/>
+            <rect x="160" y="120" width="8" height="7" rx="1" fill="#fff" opacity="0.9"/>
+            <rect x="100" y="155" width="100" height="8" rx="4" fill="#1a3a8f"/>
+          </svg>
+        </div>
+        <div class="course-body">
+          <span class="course-chip chip-purple">CS</span>
+          <h3>Computer Science</h3>
+          <p>Algorithms, data structures, Python, and software engineering. Build real applications from day one.</p>
+          <div class="course-footer">
+            <div class="cf-meta">Duration: <span>1 Year</span></div>
+            <div class="cf-meta">Grade: <span>9–12</span></div>
+            <button class="course-arrow" onclick="showSection('contact')">→</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Science -->
+      <div class="course-card visible" data-cat="advanced">
+        <div class="course-illo" style="background:linear-gradient(135deg,#eff8ff,#dbeafe);">
+          <svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg">
+            <rect x="40" y="110" width="30" height="45" rx="4" fill="#1a3a8f"/>
+            <rect x="80" y="85" width="30" height="70" rx="4" fill="#f5c518"/>
+            <rect x="120" y="60" width="30" height="95" rx="4" fill="#1a3a8f"/>
+            <rect x="160" y="40" width="30" height="115" rx="4" fill="#f5c518"/>
+            <rect x="200" y="70" width="30" height="85" rx="4" fill="#2a4fa8"/>
+            <path d="M55,108 Q95,83 135,58 Q175,35 215,67" fill="none" stroke="#f43f5e" stroke-width="2.5" stroke-dasharray="5,3"/>
+            <line x1="30" y1="155" x2="260" y2="155" stroke="#1a3a8f" stroke-width="1.5"/>
+            <line x1="30" y1="20" x2="30" y2="155" stroke="#1a3a8f" stroke-width="1.5"/>
+            <text x="42" y="105" font-size="8" fill="#fff">42</text>
+            <text x="82" y="80" font-size="8" fill="#0f2560">68</text>
+            <text x="122" y="55" font-size="8" fill="#fff">84</text>
+            <text x="162" y="35" font-size="8" fill="#0f2560">96</text>
+            <rect x="200" y="25" width="10" height="10" rx="2" fill="#f43f5e"/>
+            <text x="214" y="34" font-size="9" fill="#1a3a8f">Trend</text>
+          </svg>
+        </div>
+        <div class="course-body">
+          <span class="course-chip chip-sky">Data</span>
+          <h3>Data Science &amp; Analytics</h3>
+          <p>Turn raw data into powerful decisions. Learn visualization, statistical analysis, and Python data pipelines.</p>
+          <div class="course-footer">
+            <div class="cf-meta">Duration: <span>1 Year</span></div>
+            <div class="cf-meta">Grade: <span>10–12</span></div>
+            <button class="course-arrow" onclick="showSection('contact')">→</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Robotics -->
+      <div class="course-card visible" data-cat="advanced">
+        <div class="course-illo" style="background:linear-gradient(135deg,#fff7ed,#fde68a);">
+          <svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg">
+            <rect x="40" y="120" width="60" height="20" rx="8" fill="#1a3a8f"/>
+            <rect x="85" y="90" width="20" height="50" rx="8" fill="#2a4fa8" transform="rotate(-20,95,115)"/>
+            <rect x="105" y="65" width="20" height="50" rx="8" fill="#1a3a8f" transform="rotate(15,115,90)"/>
+            <path d="M125,50 Q140,40 150,55" fill="none" stroke="#f5c518" stroke-width="3" stroke-linecap="round"/>
+            <path d="M125,50 Q110,40 100,55" fill="none" stroke="#f5c518" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="125" cy="50" r="8" fill="#f5c518"/>
+            <circle cx="210" cy="60" r="28" fill="none" stroke="#1a3a8f" stroke-width="3"/>
+            <circle cx="210" cy="60" r="18" fill="none" stroke="#1a3a8f" stroke-width="2"/>
+            <circle cx="210" cy="60" r="8" fill="#f5c518"/>
+            <rect x="207" y="28" width="6" height="10" rx="3" fill="#1a3a8f"/>
+            <rect x="207" y="82" width="6" height="10" rx="3" fill="#1a3a8f"/>
+            <rect x="178" y="57" width="10" height="6" rx="3" fill="#1a3a8f"/>
+            <rect x="232" y="57" width="10" height="6" rx="3" fill="#1a3a8f"/>
+            <circle cx="252" cy="90" r="18" fill="none" stroke="#f5c518" stroke-width="2.5"/>
+            <circle cx="252" cy="90" r="10" fill="none" stroke="#f5c518" stroke-width="1.5"/>
+            <circle cx="252" cy="90" r="4" fill="#f5c518"/>
+            <path d="M160,140 H200 V120 H230" fill="none" stroke="#1a3a8f" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+            <circle cx="160" cy="140" r="3" fill="#f5c518"/>
+            <circle cx="230" cy="120" r="3" fill="#f5c518"/>
+          </svg>
+        </div>
+        <div class="course-body">
+          <span class="course-chip chip-amber">Robotics</span>
+          <h3>Robotics &amp; Automation</h3>
+          <p>Design, build, and program robots. Explore automation, embedded systems, and the future of intelligent machines.</p>
+          <div class="course-footer">
+            <div class="cf-meta">Duration: <span>1 Year</span></div>
+            <div class="cf-meta">Grade: <span>10–12</span></div>
+            <button class="course-arrow" onclick="showSection('contact')">→</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mathematics -->
+      <div class="course-card visible" data-cat="core">
+        <div class="course-illo" style="background:linear-gradient(135deg,#f0fdfa,#ccfbf1);">
+          <svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg">
+            <line x1="40" y1="140" x2="260" y2="140" stroke="#1a3a8f" stroke-width="2"/>
+            <line x1="40" y1="20" x2="40" y2="140" stroke="#1a3a8f" stroke-width="2"/>
+            <polygon points="260,136 270,140 260,144" fill="#1a3a8f"/>
+            <polygon points="36,20 40,10 44,20" fill="#1a3a8f"/>
+            <path d="M50,100 Q75,40 100,100 Q125,160 150,100 Q175,40 200,100 Q225,160 250,100" fill="none" stroke="#f5c518" stroke-width="3"/>
+            <path d="M60,135 Q150,20 240,135" fill="none" stroke="#1a3a8f" stroke-width="2.5" stroke-dasharray="6,4"/>
+            <circle cx="100" cy="100" r="5" fill="#1a3a8f"/>
+            <circle cx="150" cy="100" r="5" fill="#f5c518"/>
+            <circle cx="200" cy="100" r="5" fill="#1a3a8f"/>
+            <text x="252" y="158" font-size="11" fill="#1a3a8f">x</text>
+            <text x="28" y="14" font-size="11" fill="#1a3a8f">y</text>
+            <text x="50" y="18" font-size="10" fill="#0d9488" opacity="0.8">f(x) = sin(x)</text>
+            <rect x="185" y="28" width="80" height="22" rx="6" fill="rgba(245,197,24,0.2)" stroke="#f5c518" stroke-width="1"/>
+            <text x="193" y="43" font-size="10" fill="#0f2560">∫ f(x) dx</text>
+          </svg>
+        </div>
+        <div class="course-body">
+          <span class="course-chip chip-teal">Math</span>
+          <h3>Advanced Mathematics</h3>
+          <p>Calculus, linear algebra, statistics, and discrete math — the essential language powering every AI and tech breakthrough.</p>
+          <div class="course-footer">
+            <div class="cf-meta">Duration: <span>1 Year</span></div>
+            <div class="cf-meta">Grade: <span>9–12</span></div>
+            <button class="course-arrow" onclick="showSection('contact')">→</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Physics -->
+      <div class="course-card visible" data-cat="core">
+        <div class="course-illo" style="background:linear-gradient(135deg,#eef2ff,#e0e7ff);">
+          <svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="150" cy="85" r="14" fill="#f5c518"/>
+            <ellipse cx="150" cy="85" rx="70" ry="28" fill="none" stroke="#1a3a8f" stroke-width="2.5" transform="rotate(0,150,85)"/>
+            <ellipse cx="150" cy="85" rx="70" ry="28" fill="none" stroke="#2a4fa8" stroke-width="2" transform="rotate(60,150,85)"/>
+            <ellipse cx="150" cy="85" rx="70" ry="28" fill="none" stroke="#a0c4ff" stroke-width="2" transform="rotate(120,150,85)"/>
+            <circle cx="220" cy="85" r="7" fill="#f5c518"/>
+            <circle cx="115" cy="57" r="7" fill="#ffd84d"/>
+            <circle cx="115" cy="113" r="7" fill="#a0c4ff"/>
+            <rect x="30" y="140" width="90" height="20" rx="5" fill="rgba(26,58,143,0.1)" stroke="#1a3a8f" stroke-width="1"/>
+            <text x="38" y="154" font-size="10" fill="#1a3a8f" font-weight="bold">E = mc²</text>
+            <rect x="180" y="140" width="90" height="20" rx="5" fill="rgba(245,197,24,0.15)" stroke="#f5c518" stroke-width="1"/>
+            <text x="188" y="154" font-size="10" fill="#8a6200" font-weight="bold">F = ma</text>
+          </svg>
+        </div>
+        <div class="course-body">
+          <span class="course-chip chip-indigo">Physics</span>
+          <h3>Physics</h3>
+          <p>From classical mechanics to quantum theory — understand the laws of the universe that govern every technology we build.</p>
+          <div class="course-footer">
+            <div class="cf-meta">Duration: <span>1 Year</span></div>
+            <div class="cf-meta">Grade: <span>9–12</span></div>
+            <button class="course-arrow" onclick="showSection('contact')">→</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chemistry -->
+      <div class="course-card visible" data-cat="core">
+        <div class="course-illo" style="background:linear-gradient(135deg,#ecfdf5,#d1fae5);">
+          <svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg">
+            <path d="M120,30 L120,90 L80,150 L220,150 L180,90 L180,30 Z" fill="rgba(26,58,143,0.08)" stroke="#1a3a8f" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M88,132 L212,132 L190,100 L110,100 Z" fill="#0d9488" opacity="0.45"/>
+            <circle cx="130" cy="120" r="6" fill="#f5c518" opacity="0.7"/>
+            <circle cx="155" cy="108" r="4" fill="#ffd84d" opacity="0.8"/>
+            <circle cx="170" cy="125" r="5" fill="#f5c518" opacity="0.6"/>
+            <rect x="115" y="22" width="70" height="12" rx="6" fill="#1a3a8f"/>
+            <circle cx="50" cy="55" r="10" fill="none" stroke="#f5c518" stroke-width="2"/>
+            <circle cx="66" cy="55" r="7" fill="none" stroke="#1a3a8f" stroke-width="1.5"/>
+            <circle cx="245" cy="75" r="10" fill="none" stroke="#0d9488" stroke-width="2"/>
+            <circle cx="260" cy="68" r="6" fill="none" stroke="#1a3a8f" stroke-width="1.5"/>
+            <circle cx="261" cy="82" r="6" fill="none" stroke="#1a3a8f" stroke-width="1.5"/>
+            <text x="36" y="105" font-size="10" fill="#0d9488" font-weight="bold">H₂O</text>
+            <text x="236" y="105" font-size="10" fill="#1a3a8f" font-weight="bold">CO₂</text>
+          </svg>
+        </div>
+        <div class="course-body">
+          <span class="course-chip chip-green">Chemistry</span>
+          <h3>Chemistry</h3>
+          <p>Explore matter, reactions, and molecular science. Essential for biotech, materials science, and environmental innovation.</p>
+          <div class="course-footer">
+            <div class="cf-meta">Duration: <span>1 Year</span></div>
+            <div class="cf-meta">Grade: <span>9–12</span></div>
+            <button class="course-arrow" onclick="showSection('contact')">→</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social Science -->
+      <div class="course-card visible" data-cat="core">
+        <div class="course-illo" style="background:linear-gradient(135deg,#fff1f2,#ffe4e6);">
+          <svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="150" cy="85" r="60" fill="none" stroke="#1a3a8f" stroke-width="2"/>
+            <ellipse cx="150" cy="85" rx="28" ry="60" fill="none" stroke="#1a3a8f" stroke-width="1.5"/>
+            <ellipse cx="150" cy="85" rx="60" ry="18" fill="none" stroke="#1a3a8f" stroke-width="1.5"/>
+            <path d="M130,45 Q148,38 165,48 Q170,62 158,70 Q142,72 130,62 Z" fill="#0d9488" opacity="0.5"/>
+            <path d="M108,72 Q122,65 135,75 Q138,90 125,95 Q110,92 105,80 Z" fill="#f5c518" opacity="0.5"/>
+            <path d="M155,85 Q170,78 182,88 Q185,100 174,108 Q162,110 155,100 Z" fill="#2a4fa8" opacity="0.5"/>
+            <circle cx="40" cy="60" r="10" fill="#f5c518"/>
+            <rect x="32" y="72" width="16" height="18" rx="5" fill="#1a3a8f"/>
+            <circle cx="260" cy="60" r="10" fill="#ffd084"/>
+            <rect x="252" y="72" width="16" height="18" rx="5" fill="#0d9488"/>
+            <circle cx="40" cy="115" r="10" fill="#a0c4ff"/>
+            <rect x="32" y="127" width="16" height="18" rx="5" fill="#7c3aed"/>
+            <line x1="56" y1="65" x2="90" y2="75" stroke="#f5c518" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+            <line x1="244" y1="65" x2="210" y2="75" stroke="#ffd084" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="course-body">
+          <span class="course-chip chip-coral">Social Science</span>
+          <h3>Social Science</h3>
+          <p>History, geography, civics, and economics — build the social awareness and critical thinking needed in a connected world.</p>
+          <div class="course-footer">
+            <div class="cf-meta">Duration: <span>1 Year</span></div>
+            <div class="cf-meta">Grade: <span>6–12</span></div>
+            <button class="course-arrow" onclick="showSection('contact')">→</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Art & Craft -->
+      <div class="course-card visible" data-cat="life">
+        <div class="course-illo" style="background:linear-gradient(135deg,#fdf2f8,#fce7f3);">
+          <svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="150" cy="95" rx="90" ry="65" fill="#fff" stroke="#1a3a8f" stroke-width="2"/>
+            <ellipse cx="170" cy="105" rx="28" ry="20" fill="#fff" stroke="#1a3a8f" stroke-width="1.5"/>
+            <circle cx="100" cy="70" r="16" fill="#f43f5e" opacity="0.8"/>
+            <circle cx="145" cy="55" r="14" fill="#f5c518" opacity="0.8"/>
+            <circle cx="188" cy="65" r="14" fill="#2a4fa8" opacity="0.8"/>
+            <circle cx="210" cy="95" r="13" fill="#10b981" opacity="0.8"/>
+            <circle cx="95" cy="105" r="13" fill="#7c3aed" opacity="0.8"/>
+            <rect x="218" y="30" width="8" height="60" rx="4" fill="#8a6200" transform="rotate(35,222,60)"/>
+            <rect x="215" y="85" width="14" height="20" rx="2" fill="#f43f5e" transform="rotate(35,222,60)"/>
+            <polygon points="222,100 215,115 229,115" fill="#c0392b" transform="rotate(35,222,60)"/>
+          </svg>
+        </div>
+        <div class="course-body">
+          <span class="course-chip chip-pink">Art</span>
+          <h3>Art &amp; Craft</h3>
+          <p>Unlock creativity through drawing, painting, sculpting, and design. A foundation for visual thinking and innovation.</p>
+          <div class="course-footer">
+            <div class="cf-meta">Duration: <span>1 Year</span></div>
+            <div class="cf-meta">Grade: <span>6–10</span></div>
+            <button class="course-arrow" onclick="showSection('contact')">→</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PE & Sports -->
+      <div class="course-card visible" data-cat="life">
+        <div class="course-illo" style="background:linear-gradient(135deg,#f7fee7,#ecfccb);">
+          <svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="150" cy="100" rx="110" ry="55" fill="none" stroke="#1a3a8f" stroke-width="3"/>
+            <ellipse cx="150" cy="100" rx="80" ry="35" fill="none" stroke="#1a3a8f" stroke-width="1.5"/>
+            <ellipse cx="150" cy="100" rx="80" ry="35" fill="#dcfce7" opacity="0.6"/>
+            <circle cx="220" cy="68" r="11" fill="#f5c518"/>
+            <line x1="220" y1="79" x2="220" y2="108" stroke="#1a3a8f" stroke-width="3" stroke-linecap="round"/>
+            <line x1="220" y1="95" x2="205" y2="108" stroke="#1a3a8f" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="220" y1="95" x2="235" y2="108" stroke="#1a3a8f" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="220" y1="85" x2="205" y2="78" stroke="#1a3a8f" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="220" y1="85" x2="232" y2="80" stroke="#1a3a8f" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="80" cy="95" rx="18" ry="14" fill="#fff" stroke="#1a3a8f" stroke-width="2"/>
+            <line x1="80" y1="81" x2="80" y2="109" stroke="#1a3a8f" stroke-width="1.5"/>
+            <line x1="72" y1="85" x2="88" y2="85" stroke="#1a3a8f" stroke-width="1"/>
+            <line x1="70" y1="95" x2="90" y2="95" stroke="#1a3a8f" stroke-width="1"/>
+            <line x1="72" y1="105" x2="88" y2="105" stroke="#1a3a8f" stroke-width="1"/>
+            <rect x="130" y="130" width="40" height="24" rx="4" fill="#f5c518"/>
+            <text x="142" y="147" font-size="12" fill="#0f2560">🏆</text>
+            <text x="110" y="165" font-size="9" fill="#166534" font-weight="bold">SPORTS ACADEMY</text>
+          </svg>
+        </div>
+        <div class="course-body">
+          <span class="course-chip chip-lime">PE &amp; Sports</span>
+          <h3>Physical Education &amp; Sports</h3>
+          <p>Build fitness, teamwork, and discipline. From athletics to team sports — health and performance for every student.</p>
+          <div class="course-footer">
+            <div class="cf-meta">Duration: <span>1 Year</span></div>
+            <div class="cf-meta">Grade: <span>6–12</span></div>
+            <button class="course-arrow" onclick="showSection('contact')">→</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Personality Development -->
+      <div class="course-card visible" data-cat="life">
+        <div class="course-illo" style="background:linear-gradient(135deg,#ecfeff,#cffafe);">
+          <svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="150" cy="55" r="32" fill="#f5c518"/>
+            <rect x="112" y="90" width="76" height="55" rx="16" fill="#1a3a8f"/>
+            <path d="M135,58 Q150,72 165,58" fill="none" stroke="#0f2560" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="140" cy="48" r="5" fill="#0f2560"/>
+            <circle cx="160" cy="48" r="5" fill="#0f2560"/>
+            <text x="50" y="55" font-size="18" fill="#f5c518">★</text>
+            <text x="230" y="55" font-size="18" fill="#f5c518">★</text>
+            <text x="60" y="95" font-size="14" fill="#ffd84d">✦</text>
+            <text x="225" y="90" font-size="14" fill="#ffd84d">✦</text>
+            <rect x="30" y="110" width="62" height="28" rx="8" fill="#fff" stroke="#1a3a8f" stroke-width="1.5"/>
+            <text x="38" y="120" font-size="8" fill="#1a3a8f" font-weight="bold">Leadership</text>
+            <text x="44" y="132" font-size="8" fill="#0d9488">Skills ✓</text>
+            <rect x="210" y="110" width="60" height="28" rx="8" fill="#fff" stroke="#f5c518" stroke-width="1.5"/>
+            <text x="216" y="120" font-size="8" fill="#8a6200" font-weight="bold">Confidence</text>
+            <text x="222" y="132" font-size="8" fill="#1a3a8f">Growth ✓</text>
+          </svg>
+        </div>
+        <div class="course-body">
+          <span class="course-chip chip-cyan">Life Skills</span>
+          <h3>Personality Development</h3>
+          <p>Public speaking, leadership, emotional intelligence, and communication — the skills that make great professionals extraordinary.</p>
+          <div class="course-footer">
+            <div class="cf-meta">Duration: <span>1 Year</span></div>
+            <div class="cf-meta">Grade: <span>8–12</span></div>
+            <button class="course-arrow" onclick="showSection('contact')">→</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-inner">
+    <div class="section-header reveal">
+      <div class="section-tag">Campus Life</div>
+      <h2 class="section-title">Life at <span>SAET</span></h2>
+      <p class="section-sub">A glimpse into our vibrant tech campus, labs, events, and student culture.</p>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&q=80&fit=crop" alt="Students in AI Lab" loading="lazy">
+        <div class="gallery-badge">AI Lab</div>
+        <div class="gallery-overlay">
+          <div class="gallery-label">AI Research Lab</div>
+          <div class="gallery-sub">State-of-the-art computing infrastructure</div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&q=80&fit=crop" alt="Hackathon event" loading="lazy">
+        <div class="gallery-badge">Hackathon</div>
+        <div class="gallery-overlay">
+          <div class="gallery-label">Annual AI Hackathon</div>
+          <div class="gallery-sub">48 hours · 120+ participants</div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80&fit=crop" alt="Students collaborating" loading="lazy">
+        <div class="gallery-badge">Teamwork</div>
+        <div class="gallery-overlay">
+          <div class="gallery-label">Collaborative Learning</div>
+          <div class="gallery-sub">Project-based group sessions</div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80&fit=crop" alt="Robotics lab" loading="lazy">
+        <div class="gallery-badge">Robotics</div>
+        <div class="gallery-overlay">
+          <div class="gallery-label">Robotics &amp; Automation Lab</div>
+          <div class="gallery-sub">Hands-on engineering projects</div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=600&q=80&fit=crop" alt="Art and Craft" loading="lazy">
+        <div class="gallery-badge">Art &amp; Craft</div>
+        <div class="gallery-overlay">
+          <div class="gallery-label">Creative Arts Studio</div>
+          <div class="gallery-sub">Nurturing creativity every day</div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600&q=80&fit=crop" alt="Sports and PE" loading="lazy">
+        <div class="gallery-badge">Sports</div>
+        <div class="gallery-overlay">
+          <div class="gallery-label">Sports &amp; Athletics</div>
+          <div class="gallery-sub">Championship-level facilities</div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=600&q=80&fit=crop" alt="School campus" loading="lazy">
+        <div class="gallery-badge">Campus</div>
+        <div class="gallery-overlay">
+          <div class="gallery-label">Our Campus</div>
+          <div class="gallery-sub">Modern infrastructure &amp; green spaces</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner" id="ctaBanner" style="display:none;">
+  <h2>Ready to Shape Your Future? 🚀</h2>
+  <p>Join 3,800+ students who are already building the world of tomorrow. Limited seats available for 2026 batch.</p>
+  <button class="btn-primary" onclick="showSection('contact')">Apply for Admission →</button>
+</div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testi-inner">
+    <div class="section-header reveal">
+      <div class="section-tag">Student Reviews</div>
+      <h2 class="section-title">What Our <span>Community</span> Says</h2>
+      <p class="section-sub">Real voices from students, parents, and alumni who experienced the SAET difference.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"SAET transformed my understanding of AI completely. The teachers don't just teach — they inspire. I built my first machine learning model in month two!"</p>
+        <div class="testi-author">
+          <div class="author-avatar"><svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><rect width="44" height="44" fill="#eff3ff"/><circle cx="22" cy="16" r="10" fill="#f5c518"/><ellipse cx="22" cy="38" rx="16" ry="10" fill="#1a3a8f"/></svg></div>
+          <div><div class="author-name">Priya Sharma</div><div class="author-role">AI & ML Student, Grade 12</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"My son's confidence has soared since joining SAET. The IT and robotics programmes are world-class and the faculty truly cares about every student."</p>
+        <div class="testi-author">
+          <div class="author-avatar"><svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><rect width="44" height="44" fill="#fefbea"/><circle cx="22" cy="16" r="10" fill="#ffd084"/><ellipse cx="22" cy="38" rx="16" ry="10" fill="#f5c518"/></svg></div>
+          <div><div class="author-name">Rajesh Mehta</div><div class="author-role">Parent</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"The Mathematics and Data Science combination at SAET gave me the exact foundation I needed to crack my IIT entrance. Forever grateful to this institution."</p>
+        <div class="testi-author">
+          <div class="author-avatar"><svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><rect width="44" height="44" fill="#f5f3ff"/><circle cx="22" cy="16" r="10" fill="#c4b5fd"/><ellipse cx="22" cy="38" rx="16" ry="10" fill="#7c3aed"/></svg></div>
+          <div><div class="author-name">Arjun Singh</div><div class="author-role">Alumni · IIT Delhi</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"The Personality Development course changed how I carry myself. I went from a shy student to representing our school at national debate competitions!"</p>
+        <div class="testi-author">
+          <div class="author-avatar"><svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><rect width="44" height="44" fill="#ecfeff"/><circle cx="22" cy="16" r="10" fill="#67e8f9"/><ellipse cx="22" cy="38" rx="16" ry="10" fill="#0e7490"/></svg></div>
+          <div><div class="author-name">Ananya Gupta</div><div class="author-role">Student, Grade 11</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"As a parent, seeing my daughter excelling in both Art & Craft and Robotics is incredible. SAET truly balances creativity with technical excellence."</p>
+        <div class="testi-author">
+          <div class="author-avatar"><svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><rect width="44" height="44" fill="#fdf2f8"/><circle cx="22" cy="16" r="10" fill="#f9a8d4"/><ellipse cx="22" cy="38" rx="16" ry="10" fill="#9d174d"/></svg></div>
+          <div><div class="author-name">Sunita Kapoor</div><div class="author-role">Parent</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"The Physics and Chemistry labs are exceptional. I secured a scholarship at NIT because of the strong foundation SAET built. Truly world-class teaching!"</p>
+        <div class="testi-author">
+          <div class="author-avatar"><svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><rect width="44" height="44" fill="#ecfdf5"/><circle cx="22" cy="16" r="10" fill="#6ee7b7"/><ellipse cx="22" cy="38" rx="16" ry="10" fill="#065f46"/></svg></div>
+          <div><div class="author-name">Vikram Nair</div><div class="author-role">Alumni · NIT Trichy</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div style="max-width:1280px;margin:0 auto;padding:0 2rem;" class="section-header reveal">
+    <div class="section-tag">Contact Us</div>
+    <h2 class="section-title">Start Your <span>Journey</span> With Us</h2>
+    <p class="section-sub">Have a question about admissions or courses? We respond within 24 hours.</p>
+  </div>
+  <div class="contact-wrapper">
+    <div class="contact-info reveal">
+      <h2>Get in Touch</h2>
+      <p>Our admissions team is ready to guide you through every step — from course selection to enrolment.</p>
+      <div class="ci-item"><div class="ci-icon royal">📍</div><div><div class="ci-label">Address</div><div class="ci-val">42 Innovation Boulevard, Tech City, Punjab 145001</div></div></div>
+      <div class="ci-item"><div class="ci-icon gold">📞</div><div><div class="ci-label">Phone</div><div class="ci-val">+91 98765 43210</div></div></div>
+      <div class="ci-item"><div class="ci-icon royal">✉️</div><div><div class="ci-label">Email</div><div class="ci-val">admissions@saet.edu.in</div></div></div>
+      <div class="ci-item"><div class="ci-icon gold">🕐</div><div><div class="ci-label">Office Hours</div><div class="ci-val">Mon–Sat: 8:00 AM – 5:00 PM</div></div></div>
+    </div>
+    <div class="contact-form reveal">
+      <form id="contactForm" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="fg">
+            <label>First Name *</label>
+            <input type="text" id="fname" placeholder="e.g. Arjun">
+            <div class="err" id="fnameErr">Please enter your first name.</div>
+          </div>
+          <div class="fg">
+            <label>Last Name *</label>
+            <input type="text" id="lname" placeholder="e.g. Singh">
+            <div class="err" id="lnameErr">Please enter your last name.</div>
+          </div>
+        </div>
+        <div class="fg">
+          <label>Email Address *</label>
+          <input type="email" id="email" placeholder="you@example.com">
+          <div class="err" id="emailErr">Please enter a valid email address.</div>
+        </div>
+        <div class="fg">
+          <label>Phone Number</label>
+          <input type="text" id="phone" placeholder="+91 98765 43210">
+        </div>
+        <div class="fg">
+          <label>Course of Interest *</label>
+          <select id="subject">
+            <option value="">Select a course</option>
+            <optgroup label="Advanced Tech">
+              <option>AI &amp; Machine Learning</option>
+              <option>Information Technology</option>
+              <option>Computer Science</option>
+              <option>Data Science &amp; Analytics</option>
+              <option>Robotics &amp; Automation</option>
+            </optgroup>
+            <optgroup label="Core Subjects">
+              <option>Mathematics</option>
+              <option>Physics</option>
+              <option>Chemistry</option>
+              <option>Social Science</option>
+            </optgroup>
+            <optgroup label="Life Skills">
+              <option>Art &amp; Craft</option>
+              <option>Physical Education &amp; Sports</option>
+              <option>Personality Development</option>
+            </optgroup>
+            <option>Scholarship Inquiry</option>
+            <option>General / Admission</option>
+          </select>
+          <div class="err" id="subjectErr">Please select a course.</div>
+        </div>
+        <div class="fg">
+          <label>Message *</label>
+          <textarea id="message" placeholder="Tell us how we can help you..."></textarea>
+          <div class="err" id="msgErr">Please enter a message (min 10 characters).</div>
+        </div>
+        <button type="submit" class="submit-btn">Send Message 🚀</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;display:flex;align-items:center;gap:0.6rem;">
+        <span style="background:linear-gradient(135deg,#f5c518,#ffd84d);width:32px;height:32px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:1rem;">🤖</span>
+        School of AI &amp; Emerging Technology
+      </div>
+      <p>Shaping AI-ready innovators since 2015. Where curiosity meets cutting-edge technology.</p>
+      <div class="footer-socials">
+        <a class="fs-btn" title="Facebook">f</a>
+        <a class="fs-btn" title="Twitter">𝕏</a>
+        <a class="fs-btn" title="LinkedIn">in</a>
+        <a class="fs-btn" title="YouTube">▶</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a onclick="showSection('home')">Home</a></li>
+        <li><a onclick="showSection('about')">About Us</a></li>
+        <li><a onclick="showSection('courses')">Courses</a></li>
+        <li><a onclick="showSection('gallery')">Gallery</a></li>
+        <li><a onclick="showSection('testimonials')">Reviews</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Courses</h4>
+      <ul>
+        <li><a onclick="showSection('courses')">AI &amp; Machine Learning</a></li>
+        <li><a onclick="showSection('courses')">Physics &amp; Chemistry</a></li>
+        <li><a onclick="showSection('courses')">Art &amp; Craft</a></li>
+        <li><a onclick="showSection('courses')">PE &amp; Sports</a></li>
+        <li><a onclick="showSection('courses')">Personality Development</a></li>
+        <li><a onclick="showSection('courses')">Social Science</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a>admissions@saet.edu.in</a></li>
+        <li><a>+91 98765 43210</a></li>
+        <li><a>42 Innovation Boulevard</a></li>
+        <li><a>Punjab, India 145001</a></li>
+        <li><a onclick="showSection('contact')">Send a Message →</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 School of AI &amp; Emerging Technology. All rights reserved.</span>
+    <span>Built with ❤️ for Future Innovators</span>
+  </div>
+</footer>
+
+<script>
+function showSection(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  const sec=document.getElementById(id);
+  if(sec)sec.classList.add('active');
+  document.querySelectorAll('nav a').forEach(a=>{
+    a.classList.toggle('active',a.dataset.sec===id);
+  });
+  document.getElementById('nav-menu').classList.remove('open');
+  const ctaBanner=document.getElementById('ctaBanner');
+  ctaBanner.style.display=(id==='gallery'||id==='testimonials')?'block':'none';
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(checkReveal,100);
+}
+function toggleMenu(){
+  document.getElementById('nav-menu').classList.toggle('open');
+}
+function toggleDark(){
+  const isDark=document.documentElement.getAttribute('data-theme')==='dark';
+  document.documentElement.setAttribute('data-theme',isDark?'light':'dark');
+  document.getElementById('darkBtn').textContent=isDark?'🌙':'☀️';
+}
+function createParticles(){
+  const c=document.getElementById('particles');
+  if(!c)return;
+  for(let i=0;i<22;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    const size=Math.random()*16+5;
+    p.style.cssText=`width:${size}px;height:${size}px;left:${Math.random()*100}%;bottom:${Math.random()*15}%;animation-duration:${Math.random()*14+8}s;animation-delay:${Math.random()*10}s;opacity:${Math.random()*0.35+0.08};`;
+    c.appendChild(p);
+  }
+}
+function animateCounters(){
+  const counters=[
+    {el:document.getElementById('cnt1'),target:3800,suffix:''},
+    {el:document.getElementById('cnt2'),target:95,suffix:'+'},
+    {el:document.getElementById('cnt3'),target:98,suffix:'%'},
+  ];
+  counters.forEach(({el,target,suffix})=>{
+    if(!el)return;
+    let cur=0;const step=target/80;
+    const timer=setInterval(()=>{
+      cur=Math.min(cur+step,target);
+      el.textContent=Math.round(cur).toLocaleString()+suffix;
+      if(cur>=target)clearInterval(timer);
+    },20);
+  });
+}
+function showWelcome(){
+  const p=document.getElementById('welcomePopup');
+  p.style.display='block';
+  setTimeout(()=>p.style.display='none',6000);
+}
+function closePopup(){
+  document.getElementById('welcomePopup').style.display='none';
+}
+function checkReveal(){
+  document.querySelectorAll('.reveal').forEach(el=>{
+    if(el.getBoundingClientRect().top<window.innerHeight-60)el.classList.add('visible');
+  });
+}
+window.addEventListener('scroll',checkReveal);
+function filterCourses(cat,btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.course-card').forEach(card=>{
+    if(cat==='all'||card.dataset.cat===cat){
+      card.classList.add('visible');
+    } else {
+      card.classList.remove('visible');
+    }
+  });
+}
+function clearE(id){
+  const el=document.getElementById(id);if(el)el.classList.remove('input-error');
+  const err=document.getElementById(id+'Err');if(err)err.classList.remove('show');
+}
+function showE(i,e){
+  const el=document.getElementById(i);if(el)el.classList.add('input-error');
+  const err=document.getElementById(e);if(err)err.classList.add('show');
+}
+function isValidEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);}
+function handleSubmit(e){
+  e.preventDefault();
+  ['fname','lname','email','subject','message'].forEach(clearE);
+  const fn=document.getElementById('fname').value.trim();
+  const ln=document.getElementById('lname').value.trim();
+  const em=document.getElementById('email').value.trim();
+  const su=document.getElementById('subject').value;
+  const ms=document.getElementById('message').value.trim();
+  let valid=true;
+  if(fn.length<2){showE('fname','fnameErr');valid=false;}
+  if(ln.length<2){showE('lname','lnameErr');valid=false;}
+  if(!isValidEmail(em)){showE('email','emailErr');valid=false;}
+  if(!su){showE('subject','subjectErr');valid=false;}
+  if(ms.length<10){showE('message','msgErr');valid=false;}
+  if(valid){
+    document.getElementById('contactForm').reset();
+    const btn=document.querySelector('.submit-btn');
+    btn.textContent='✅ Message Sent!';
+    btn.style.background='linear-gradient(90deg,#10b981,#0d9488)';
+    setTimeout(()=>{btn.textContent='Send Message 🚀';btn.style.background='';},3500);
+  }
+}
+['fname','lname','email','subject','message'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el)el.addEventListener('input',()=>clearE(id));
+});
+window.addEventListener('load',()=>{
+  createParticles();
+  animateCounters();
+  checkReveal();
+  setTimeout(showWelcome,2000);
+  showSection('home');
+});
+</script>
+</body>
+</html>

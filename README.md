@@ -1,2 +1,2 @@
 # basic-project-
-project for beginners using html CSS
+A small school project using html css and javascript.
